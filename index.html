@@ -1,360 +1,39 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Ali M Lens | Photography</title>
-<meta name="description" content="A curated collection of photography by Ali M Lens.">
-<style>
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  color: #202020;
-  background: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-}
-header {
-  height: 82px;
-  padding: 0 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #eee;
-}
-.logo {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: -1px;
-}
-.logo small {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 4px;
-  font-weight: normal;
-  margin-top: 3px;
-}
-nav { display: flex; gap: 30px; }
-nav a {
-  text-decoration: none;
-  color: #333;
-  font-size: 13px;
-}
-nav a:hover { color: #999; }
-.intro {
-  padding: 48px 6% 25px;
-}
-.intro h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(34px, 5vw, 58px);
-  font-weight: normal;
-  margin: 0 0 10px;
-}
-.intro p {
-  color: #777;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-.slideshow {
-  position: relative;
-  margin: 0 4%;
-  height: min(69vw, 680px);
-  min-height: 380px;
-  background: #eee;
-  overflow: hidden;
-}
-.slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity .7s ease;
-  background-size: cover;
-  background-position: center;
-}
-.slide.active { opacity: 1; }
-.slide::after {
-  content: "";
-  position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(transparent, rgba(0,0,0,.55));
-}
-.caption {
-  position: absolute;
-  z-index: 2;
-  bottom: 35px;
-  left: 40px;
-  color: white;
-}
-.caption h2 {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  font-weight: normal;
-  margin: 0 0 8px;
-}
-.caption p {
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin: 0;
-}
-.arrow {
-  position: absolute;
-  z-index: 3;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 0;
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
-  background: rgba(255,255,255,.85);
-  color: #222;
-  font-size: 25px;
-  cursor: pointer;
-}
-.arrow:hover { background: white; }
-.prev { left: 22px; }
-.next { right: 22px; }
-.counter {
-  position: absolute;
-  z-index: 3;
-  right: 35px;
-  bottom: 40px;
-  color: white;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-.dots {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  padding: 22px;
-}
-.dot {
-  width: 7px;
-  height: 7px;
-  border: 0;
-  border-radius: 50%;
-  background: #ccc;
-  cursor: pointer;
-  padding: 0;
-}
-.dot.active { background: #222; }
-.section {
-  padding: 75px 8%;
-  text-align: center;
-}
-.section h2 {
-  font-family: Georgia, serif;
-  font-size: 34px;
-  font-weight: normal;
-}
-.section p {
-  max-width: 650px;
-  margin: 18px auto;
-  color: #777;
-  line-height: 1.8;
-}
-.collections {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 30px;
-}
-.collections span {
-  padding: 12px 20px;
-  border: 1px solid #ddd;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-.contact a { color: #222; }
-footer {
-  padding: 30px;
-  border-top: 1px solid #eee;
-  text-align: center;
-  color: #888;
-  font-size: 12px;
-}
-@media(max-width:650px) {
-  header { height: auto; padding: 22px 5%; }
-  nav { gap: 13px; }
-  nav a { font-size: 11px; }
-  .logo { font-size: 20px; }
-  .intro { padding: 35px 5% 20px; }
-  .slideshow {
-    margin: 0;
-    height: 72vh;
-    min-height: 420px;
-  }
-  .caption { left: 22px; bottom: 30px; }
-  .caption h2 { font-size: 25px; }
-  .counter { right: 20px; bottom: 35px; }
-  .arrow { width: 40px; height: 40px; }
-  .prev { left: 12px; }
-  .next { right: 12px; }
-  .section { padding: 55px 7%; }
-}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="logo">
-    Ali M Lens
-    <small>PHOTOGRAPHY</small>
-  </div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main id="home">
-  <section class="intro">
-    <h1>Through My Lens</h1>
-    <p>Places, moments and perspectives</p>
-  </section>
-
-  <section id="gallery" class="slideshow" aria-label="Photography slideshow">
     <div class="slide active"
-      style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85')"
-      data-title="Beyond the Horizon" data-category="Landscapes"></div>
+      style="background-image:url('images/Lightroom-1%206.JPG')"
+      data-title="Photograph 01" data-category="Photography"></div>
+
     <div class="slide"
-      style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85')"
-      data-title="Open Roads" data-category="Travel"></div>
+      style="background-image:url('images/Lightroom-1%209.JPG')"
+      data-title="Photograph 02" data-category="Photography"></div>
+
     <div class="slide"
-      style="background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2200&q=85')"
-      data-title="The Sea" data-category="Nature"></div>
+      style="background-image:url('images/Lightroom-1%208.JPG')"
+      data-title="Photograph 03" data-category="Photography"></div>
+
     <div class="slide"
-      style="background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2200&q=85')"
-      data-title="First Light" data-category="Landscapes"></div>
+      style="background-image:url('images/Lightroom-1.JPG')"
+      data-title="Photograph 04" data-category="Photography"></div>
 
-    <div class="caption">
-      <h2 id="photoTitle">Beyond the Horizon</h2>
-      <p id="photoCategory">Landscapes</p>
-    </div>
+    <div class="slide"
+      style="background-image:url('images/Lightroom-1%207.JPG')"
+      data-title="Photograph 05" data-category="Photography"></div>
 
-    <button class="arrow prev" aria-label="Previous photograph">&#8249;</button>
-    <button class="arrow next" aria-label="Next photograph">&#8250;</button>
-    <div class="counter" id="counter">01 / 04</div>
-  </section>
+    <div class="slide"
+      style="background-image:url('images/FF1E34AC-E36E-4CF9-8358-5E6E939E5381.JPEG')"
+      data-title="Photograph 06" data-category="Photography"></div>
 
-  <div class="dots" id="dots" aria-label="Choose photograph"></div>
+    <div class="slide"
+      style="background-image:url('images/Lightroom-1%204.JPG')"
+      data-title="Photograph 07" data-category="Photography"></div>
 
-  <section class="section">
-    <h2>A world of perspectives</h2>
-    <p>
-      A personal collection of places, architecture, landscapes
-      and everyday moments seen through my lens.
-    </p>
-    <div class="collections">
-      <span>TRAVEL</span>
-      <span>ARCHITECTURE</span>
-      <span>STREET</span>
-      <span>LANDSCAPES</span>
-      <span>PEOPLE</span>
-    </div>
-  </section>
+    <div class="slide"
+      style="background-image:url('images/Lightroom-1%205.JPG')"
+      data-title="Photograph 08" data-category="Photography"></div>
 
-  <section id="about" class="section">
-    <h2>Behind the lens</h2>
-    <p>
-      Welcome to Ali M Lens. This is my personal space for sharing
-      photographs and moments that caught my eye.
-      More stories and photographs coming soon.
-    </p>
-  </section>
+    <div class="slide"
+      style="background-image:url('images/Lightroom-1%203.JPG')"
+      data-title="Photograph 09" data-category="Photography"></div>
 
-  <section id="contact" class="section contact">
-    <h2>Let's connect</h2>
-    <p>
-      For questions or photography enquiries,
-      <a href="mailto:ali@mhmd.ca">get in touch</a>.
-    </p>
-    <p>
-      <a href="https://www.facebook.com/alimlens"
-         target="_blank" rel="noopener">Visit Ali M Lens on Facebook</a>
-    </p>
-  </section>
-</main>
-
-<footer>
-  © <span id="year"></span> Ali M Lens. All rights reserved.
-</footer>
-
-<script>
-const slides = [...document.querySelectorAll(".slide")];
-const title = document.getElementById("photoTitle");
-const category = document.getElementById("photoCategory");
-const counter = document.getElementById("counter");
-const dots = document.getElementById("dots");
-let current = 0;
-let timer;
-
-function showSlide(index) {
-  current = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => {
-    slide.classList.toggle("active", i === current);
-    dots.children[i].classList.toggle("active", i === current);
-  });
-  title.textContent = slides[current].dataset.title;
-  category.textContent = slides[current].dataset.category;
-  counter.textContent =
-    String(current + 1).padStart(2, "0") + " / " +
-    String(slides.length).padStart(2, "0");
-}
-
-slides.forEach((slide, i) => {
-  const dot = document.createElement("button");
-  dot.className = "dot" + (i === 0 ? " active" : "");
-  dot.setAttribute("aria-label", "Show photograph " + (i + 1));
-  dot.addEventListener("click", () => {
-    showSlide(i);
-    restart();
-  });
-  dots.appendChild(dot);
-});
-
-function next() { showSlide(current + 1); }
-function previous() { showSlide(current - 1); }
-function restart() {
-  clearInterval(timer);
-  timer = setInterval(next, 6000);
-}
-
-document.querySelector(".next").addEventListener("click", () => {
-  next(); restart();
-});
-document.querySelector(".prev").addEventListener("click", () => {
-  previous(); restart();
-});
-document.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") { next(); restart(); }
-  if (e.key === "ArrowLeft") { previous(); restart(); }
-});
-
-let touchStart = 0;
-const gallery = document.querySelector(".slideshow");
-gallery.addEventListener("touchstart", e => {
-  touchStart = e.changedTouches[0].screenX;
-}, {passive:true});
-gallery.addEventListener("touchend", e => {
-  const distance = e.changedTouches[0].screenX - touchStart;
-  if (Math.abs(distance) > 50) {
-    distance < 0 ? next() : previous();
-    restart();
-  }
-}, {passive:true});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-restart();
-</script>
-</body>
-</html>
+    <div class="slide"
+      style="background-image:url('images/Lightroom-1%202.JPG')"
+      data-title="Photograph 10" data-category="Photography"></div>
